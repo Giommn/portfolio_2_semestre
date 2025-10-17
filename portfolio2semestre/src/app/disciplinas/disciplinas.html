@@ -1,0 +1,52 @@
+<section id="disciplinas">
+  <h2>Minhas Disciplinas</h2>
+
+  <div class="form-container card-estilo">
+    <h3>Adicionar Nova Disciplina</h3>
+    <input 
+      type="text" 
+      placeholder="Nome da disciplina"
+      [(ngModel)]="novaDisciplinaNome"
+      (keyup.enter)="adicionarDisciplina()"
+    >
+    <select [(ngModel)]="novaDisciplinaStatus">
+      <option value="Em Andamento">Em Andamento</option>
+      <option value="Cursada">Cursada</option>
+    </select>
+    <button (click)="adicionarDisciplina()">Adicionar</button>
+  </div>
+
+  <div class="disciplinas-grid">
+    <div *ngFor="let disciplina of disciplinas" class="disciplina-card card-estilo">
+      
+      <div *ngIf="disciplina.id !== disciplinaEmEdicaoId; else modoEdicao" class="card-conteudo">
+        <h4>{{ disciplina.nome }}</h4>
+        <div class="card-bottom-row">
+          <span class="status" [ngClass]="disciplina.status === 'Cursada' ? 'status-cursada' : 'status-andamento'">
+            {{ disciplina.status }}
+          </span>
+          <div class="disciplina-acoes">
+            <i (click)="iniciarEdicao(disciplina)" class="fas fa-pen-to-square acao-editar" title="Editar"></i>
+            <i (click)="excluirDisciplina(disciplina.id)" class="fas fa-trash acao-excluir" title="Excluir"></i>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #modoEdicao>
+        <div class="card-edicao">
+          <input type="text" [(ngModel)]="disciplinaEmEdicaoCopia!.nome" class="input-edicao">
+          <select [(ngModel)]="disciplinaEmEdicaoCopia!.status" class="input-edicao">
+            <option value="Em Andamento">Em Andamento</option>
+            <option value="Cursada">Cursada</option>
+          </select>
+          <div class="acoes-edicao">
+            <button (click)="salvarEdicao()" class="btn-salvar">Salvar</button>
+            <button (click)="cancelarEdicao()" class="btn-cancelar">Cancelar</button>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+
+</section>

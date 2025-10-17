@@ -1,0 +1,13 @@
+<nav class="navbar">
+    <div class="brand">Portfólio do Giovanni</div>
+    
+    <ul class="nav-links" [ngClass]="{'active': isMenuOpen}">
+        <li *ngIf="!isHomePage"><a routerLink="/" (click)="closeMenu()">Home</a></li>
+        <li><a routerLink="/sobre" (click)="closeMenu()">Sobre</a></li>
+        <li><a routerLink="/disciplinas" (click)="closeMenu()">Disciplinas</a></li>
+        <li><a routerLink="/projetos" (click)="closeMenu()">Projetos</a></li>
+        <li><a routerLink="/contato" (click)="closeMenu()">Contato</a></li>
+        <li><a routerLink="/dashboard" (click)="closeMenu()">Dashboard</a></li>
+    </ul>
+    <i class="menu-toggle fas fa-bars" (click)="toggleMenu()"></i>
+</nav>

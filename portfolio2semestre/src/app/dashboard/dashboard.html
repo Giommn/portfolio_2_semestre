@@ -1,0 +1,26 @@
+<section id="dashboard">
+  <h2>Dashboard do Portfólio</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card card-estilo">
+      <span class="stat-number">{{ numeroDisciplinas }}</span>
+      <div class="stat-label">Disciplinas Totais</div>
+    </div>
+    <div class="stat-card card-estilo">
+      <span class="stat-number">{{ numeroProjetos }}</span>
+      <div class="stat-label">Projetos no Portfólio</div>
+    </div>
+  </div>
+
+  <div class="technologies-card card-estilo">
+    <h3>Tecnologias Mais Usadas</h3>
+    <div class="tech-list" *ngIf="tecnologiasMaisUsadas.length > 0; else noTechs">
+      <span *ngFor="let tech of tecnologiasMaisUsadas" class="tech-pill">
+        {{ tech.nome }} ({{ tech.count }})
+      </span>
+    </div>
+    <ng-template #noTechs>
+      <p>Nenhuma tecnologia registrada nos projetos ainda.</p>
+    </ng-template>
+  </div>
+</section>

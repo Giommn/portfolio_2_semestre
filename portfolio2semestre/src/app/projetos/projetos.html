@@ -1,0 +1,81 @@
+<section id="projetos">
+  <h2>Meus Projetos</h2>
+
+  <div class="form-container card-estilo">
+    <h3>Adicionar Novo Projeto</h3>
+    <input type="text" placeholder="Título do projeto" [(ngModel)]="novoProjeto.titulo">
+    <textarea placeholder="Descrição do projeto" rows="4" [(ngModel)]="novoProjeto.descricao"></textarea>
+    <input type="text" placeholder="Link do repositório (opcional)" [(ngModel)]="novoProjeto.link">
+    
+    <div class="tech-selection">
+      <select (change)="adicionarTecnologia($any($event.target).value); $any($event.target).value = ''">
+        <option value="" disabled selected>Adicionar tecnologia...</option>
+        <option *ngFor="let tec of tecnologiasDisponiveis" [value]="tec">{{ tec }}</option>
+      </select>
+      <div class="tech-pill-list">
+        <span *ngFor="let tec of novoProjeto.tecnologias" class="tech-pill">
+          {{ tec }}
+          <span class="remove-pill" (click)="removerTecnologia(tec)">&times;</span>
+        </span>
+      </div>
+    </div>
+
+    <button (click)="adicionarProjeto()">Adicionar Projeto</button>
+  </div>
+
+  <div class="projetos-grid">
+    <div *ngFor="let projeto of projetos" class="projeto-card card-estilo">
+      
+      <div *ngIf="projeto.id !== projetoEmEdicaoId; else modoEdicao" class="card-conteudo">
+        <div class="card-info">
+          <h3>{{ projeto.titulo }}</h3>
+          <p>{{ projeto.descricao }}</p>
+          
+          <div class="tech-pill-list" *ngIf="projeto.tecnologias && projeto.tecnologias.length > 0">
+            <span *ngFor="let tec of projeto.tecnologias" class="tech-pill-display">
+              {{ tec }}
+            </span>
+          </div>
+        </div>
+
+        <div class="card-bottom-row">
+          <a *ngIf="projeto.link && projeto.link !== '#'" [href]="projeto.link" target="_blank" class="link-repo">
+            <i class="fab fa-github"></i> Ver no GitHub
+          </a>
+          <span *ngIf="!projeto.link || projeto.link === '#'"></span>
+          <div class="projeto-acoes">
+            <i (click)="iniciarEdicao(projeto)" class="fas fa-pen-to-square acao-editar" title="Editar"></i>
+            <i (click)="excluirProjeto(projeto.id)" class="fas fa-trash acao-excluir" title="Excluir"></i>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #modoEdicao>
+        <div class="card-edicao">
+          <input type="text" [(ngModel)]="projetoEmEdicaoCopia!.titulo" class="input-edicao">
+          <textarea rows="4" [(ngModel)]="projetoEmEdicaoCopia!.descricao" class="input-edicao"></textarea>
+          <input type="text" [(ngModel)]="projetoEmEdicaoCopia!.link" class="input-edicao">
+          
+          <div class="tech-selection">
+            <select (change)="adicionarTecnologiaEdicao($any($event.target).value); $any($event.target).value = ''">
+              <option value="" disabled selected>Adicionar tecnologia...</option>
+              <option *ngFor="let tec of tecnologiasDisponiveisEdicao" [value]="tec">{{ tec }}</option>
+            </select>
+            <div class="tech-pill-list">
+              <span *ngFor="let tec of projetoEmEdicaoCopia!.tecnologias" class="tech-pill">
+                {{ tec }}
+                <span class="remove-pill" (click)="removerTecnologiaEdicao(tec)">&times;</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="acoes-edicao">
+            <button (click)="salvarEdicao()" class="btn-salvar">Salvar</button>
+            <button (click)="cancelarEdicao()" class="btn-cancelar">Cancelar</button>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</section>

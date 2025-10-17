@@ -1,0 +1,30 @@
+h1{            
+    font-size: 6rem;
+}
+        
+.text-intro{
+    font-size: 30px;
+}
+        
+#introducao{
+    padding-top: 6rem ;
+
+}
+
+.intro-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    /* height: 13rem; */
+    width: 90%;
+    max-width: 70rem;
+    height: 25%;
+}
+
+section {
+    padding: 0rem 1.5rem;
+    min-height: 80vh;
+     /* padding-top: 6rem; */
+}

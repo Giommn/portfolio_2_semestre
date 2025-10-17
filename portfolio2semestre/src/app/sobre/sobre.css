@@ -1,0 +1,61 @@
+section {
+  padding: 2rem 1.5rem;
+  min-height: 80vh;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 3rem;
+  align-items: center;
+  max-width: 1400px; 
+  width: 100%;
+}
+
+/* Estilo do card de texto */
+.intro-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.text-intro {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.foto img {
+  width: 100%;
+  max-width: 850px; 
+  height: auto;
+  border-radius: 20px;
+  display: block; 
+  margin: 0 auto; 
+}
+
+
+@media (max-width: 900px) {
+  .intro-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .intro-card {
+    order: 2; 
+  }
+
+  .foto {
+    order: 1; 
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-intro {
+    font-size: 1rem;
+  }
+}
